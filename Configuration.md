@@ -62,6 +62,49 @@ const requestCallback = async (action, resource, query, headers, options, obj = 
 }
 ```
 
-# Configure error handler
+# Configure error handler and header
+```js
+// lib/create_component.ts
+import Vue from 'vue'
+import Vapi from 'nuxt-resource-based-api'
 
-# Configure header handler
+const errorHandlerForFetch = (e: any, { store, app }: Context) => {
+  if (e.response && e.response.status === 401) {
+    store.dispatch('session/logout', {}, { root: true })
+    app.router.push('/session/login')
+  } else {
+    throw e
+  }
+}
+
+const createHeadersForFetch = ({ store }: Context) => {
+  return {
+    Authorization: store.state.session.token,
+  }
+}
+
+const errorHandlerForMethods = (e: any, app: Vue) => {
+  if (e.response && e.response.status === 401) {
+    console.log(401)
+  } else if (e === 404 || (e.response && e.response.status === 404)) {
+    console.log(404)
+  } else {
+    throw e
+  }
+  return
+}
+
+const createHeadersForMethods = (app: Vue) => {
+  return {
+    Authorization: app.$store.state.session.token,
+  }
+}
+
+export default function createComponent(resources) {
+  return Vue.extend({
+    fetch: Vapi.generateFetch(resources, { errorHandlerForFetch, createHeadersForFetch }),
+    computed: Vapi.generateComputed(resources)
+    methods: Vapi.generateMethods(resources, { createHeadersForMethods, errorHandlerForMethods })
+  })
+}
+```
