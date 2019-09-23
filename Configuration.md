@@ -1,5 +1,5 @@
 # Configure request handler
-Instead of `apiUrl`, you can customize request handler directly. Following is an example to implement request handler (this is default behavior).
+Instead of `apiUrl`, you can customize request handler directly. 
 
 ```js
 // store/index.ts
@@ -10,6 +10,8 @@ Vapi.setConfig({
     requestCallback
 })
 ```
+
+Following is default request handler.
 
 ```js
 // lib/request_callback.ts
