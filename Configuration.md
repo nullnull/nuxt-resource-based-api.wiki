@@ -30,7 +30,7 @@ const getQueryStrings = (query: object): string => {
     return query ? '?' + Object.entries(query).map(([k, v]) => `${k}=${v}`).join('&') : ''
 }
 
-const requestCallback = async (action, resource, query, headers, options, obj = {}) => {
+export default async (action, resource, query, headers, options, obj = {}) => {
     const apiUrl = 'https://api.awesome-task-manager.com'
     const method = actionToMethod[action]
 
@@ -61,7 +61,6 @@ const requestCallback = async (action, resource, query, headers, options, obj = 
         throw 'Undefined action'
     }
 }
-export default requestCallback
 ```
 
 # Configure error handler and header
