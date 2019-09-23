@@ -11,7 +11,7 @@ Vapi.setConfig({
 })
 ```
 
-Following is default request handler.
+Following is default request handler (using axios).
 
 ```js
 import axios from 'axios'
