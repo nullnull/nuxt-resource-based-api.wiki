@@ -4,6 +4,15 @@ Instead of `apiUrl`, you can customize request handler directly. Following is an
 ```js
 // store/index.ts
 import Vapi from 'nuxt-resource-based-api'
+import requestCallback from 'lib/request_callback'
+
+Vapi.setConfig({
+    requestCallback
+})
+```
+
+```js
+// lib/request_callback.ts
 import axios from 'axios'
 import pluralize from 'pluralize'
 
@@ -51,12 +60,7 @@ const requestCallback = async (action, resource, query, headers, options, obj = 
         throw 'Undefined action'
     }
 }
-
-Vapi.setConfig({
-    requestCallback
-})
 ```
-
 
 # Configure error handler
 
