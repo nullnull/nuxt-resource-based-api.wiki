@@ -14,7 +14,6 @@ Vapi.setConfig({
 Following is default request handler.
 
 ```js
-// lib/request_callback.ts
 import axios from 'axios'
 import pluralize from 'pluralize'
 
@@ -62,6 +61,7 @@ const requestCallback = async (action, resource, query, headers, options, obj = 
         throw 'Undefined action'
     }
 }
+export default requestCallback
 ```
 
 # Configure error handler and header
