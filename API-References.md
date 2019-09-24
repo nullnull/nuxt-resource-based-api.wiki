@@ -53,11 +53,11 @@ The actions you specified generate following state/mutations/actions.
 | new | initializeTask | `{ headers, query }` | Fetch resources from `/tasks/new`, and store it to `state.task.initializingTask`. |
 | new/create | createTask | `{ record, headers, query }` | Send post request to `/tasks` with `record` payload. If you omit `record` payload, send `initializingTask` object. After sending request, invalidate `tasks`.  |
 | edit | editTask | `{ id, headers, query }` | Fetch resources from `/tasks/:id/edit`, and store it to `state.task.editingTask`. |
-| edit/udpate | updateTask | `{ record, headers, query }` | Send put request to `/tasks/:id` with `record` payload. If you omit `record` payload, send `editingTask` object. After sending request, invalidate `task` and `tasks`.  |
+| edit/update | updateTask | `{ record, headers, query }` | Send put request to `/tasks/:id` with `record` payload. If you omit `record` payload, send `editingTask` object. After sending request, invalidate `task` and `tasks`.  |
 | destroy | destroyTask | `{ id, headers, query }` | Send delete request to `/tasks/:id`. After sending request, invalidate `tasks`.  |
 
 ## `options`
-### extention
+### `extention`
 You can extend store by using `extention` option.
 
 **sample** 
@@ -76,7 +76,7 @@ export const { state, mutations, actions } = Vapi.createStore(
 )
 ```
 
-### actionConfig
+### `actionConfig`
 **sample** 
 
 ```js
@@ -90,3 +90,9 @@ export const { state, mutations, actions } = Vapi.createStore(
   }
 )
 ```
+| property | default | description |
+|:-:|:-:|:-:|
+| useIndexActionInShowAction | true | |
+| useShowActionInEditAction | true | |
+| refreshPropertiesAlways | false | |
+| isSingular | false | If true, changes request path. (see [this page](https://github.com/nullnull/nuxt-resource-based-api/wiki/Configuration#configure-request-handler))  |
