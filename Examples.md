@@ -1,1 +1,1 @@
-Check out https://github.com/nullnull/nuxt_on_rails_on_docker
+See and try https://github.com/nullnull/nuxt_on_rails_on_docker.
