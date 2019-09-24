@@ -110,7 +110,7 @@ import Vapi from 'nuxt-resource-based-api'
 export default function createComponent(resources) {
   return Vue.extend({
     fetch: Vapi.generateFetch(resources),
-    computed: Vapi.generateComputed(resources)
+    computed: Vapi.generateComputed(resources),
     methods: Vapi.generateMethods(resources)
   })
 }
