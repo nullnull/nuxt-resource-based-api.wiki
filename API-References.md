@@ -96,3 +96,31 @@ export const { state, mutations, actions } = Vapi.createStore(
 | useShowActionInEditAction | true | |
 | refreshPropertiesAlways | false | |
 | isSingular | false | If true, changes request path. (see [this page](https://github.com/nullnull/nuxt-resource-based-api/wiki/Configuration#configure-request-handler))  |
+
+
+# Create Component
+You can create function to create vue component by using `generateFetch`, `generateComputed`, and `generateMethods`.
+
+**sample**
+
+```js
+import Vue from 'vue'
+import Vapi from 'nuxt-resource-based-api'
+
+export default function createComponent(resources) {
+  return Vue.extend({
+    fetch: Vapi.generateFetch(resources),
+    computed: Vapi.generateComputed(resources)
+    methods: Vapi.generateMethods(resources)
+  })
+}
+```
+
+## `generateFetch`
+TBF
+
+## `generateComputed`
+TBF
+
+## `generateMethods`
+TBF
