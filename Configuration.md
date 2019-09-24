@@ -1,7 +1,7 @@
 # Configure request handler
 Instead of `apiUrl`, you can customize request handler directly. 
 
-NOTICE: **You must implement request handler if you use nuxt.js on universal mode.**
+**NOTICE: You must implement request handler if you use nuxt.js on universal mode.**
 
 ```js
 // store/index.ts
