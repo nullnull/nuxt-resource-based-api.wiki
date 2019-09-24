@@ -14,13 +14,16 @@ Assume you've developed API server which is providing following paths, we consid
 In this library, you can create vuex store and vue component by specifying `action` and `resource`.
 
 # `createStore`
+## Usage
 ```js
 import Vapi from 'nuxt-resource-based-api'
 
 const actions = [] // e.g, ['index', 'show', 'new', 'edit', 'destroy']
+const options = {}
 export const { state, mutations, actions } = Vapi.createStore(
   'task', // resource name
-  actions
+  actions,
+  options
 )
 ```
 
@@ -44,7 +47,7 @@ The actions you specified generate following state/mutations/actions.
 
 ## Actions
 | Action | Action Name | Payloads | Description |
-|:-:|:-:|:-:|
+|:-:|:-:|:-:|:-:|
 | index | fetchTasks | `{ headers, query }` | Fetch resources from `/tasks`, and store it to `state.task.tasks`. |
 | show | fetchTask | `{ id, headers, query }` | Fetch resources from `/task`, and store it to `state.task.task`. |
 | new | initializeTask | `{ headers, query }` | Fetch resources from `/tasks/new`, and store it to `state.task.initializingTask`. |
@@ -52,3 +55,38 @@ The actions you specified generate following state/mutations/actions.
 | edit | editTask | `{ id, headers, query }` | Fetch resources from `/tasks/:id/edit`, and store it to `state.task.editingTask`. |
 | edit/udpate | updateTask | `{ record, headers, query }` | Send put request to `/tasks/:id` with `record` payload. If you omit `record` payload, send `editingTask` object. After sending request, invalidate `task` and `tasks`.  |
 | destroy | destroyTask | `{ id, headers, query }` | Send delete request to `/tasks/:id`. After sending request, invalidate `tasks`.  |
+
+## `options`
+### extention
+You can extend store by using `extention` option.
+
+**sample** 
+
+```js
+export const { state, mutations, actions } = Vapi.createStore(
+  'task',
+  actions,
+  {
+    extention: {
+      state: {},
+      mutations: {},
+      actions: {},
+    }
+  }
+)
+```
+
+### actionConfig
+**sample** 
+
+```js
+export const { state, mutations, actions } = Vapi.createStore(
+  'me',
+  ['show', 'update'],
+  {
+    actionConfig: {
+      isSingular: true,
+    }
+  }
+)
+```
