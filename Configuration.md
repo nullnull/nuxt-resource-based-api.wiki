@@ -4,7 +4,7 @@ Instead of `apiUrl`, you can customize request handler directly.
 ```js
 // store/index.ts
 import Vapi from 'nuxt-resource-based-api'
-import requestCallback from 'lib/request_callback'
+import requestCallback from '../lib/request_callback'
 
 Vapi.setConfig({
     requestCallback
