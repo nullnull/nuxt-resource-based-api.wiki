@@ -1,1 +1,1 @@
-# Craete task
+Check out https://github.com/nullnull/nuxt_on_rails_on_docker
